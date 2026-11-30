@@ -18,9 +18,9 @@ I'm Trevor. I've been writing software since before high school. These days I si
 
 ## Now
 
-**[HonorlyAI](https://honorlyai.com).** A K-12 AI agent platform. I do all of the engineering. We launched in April 2026. The governance and classroom-policy material we give away to schools lives in [honorlyai-resources](https://github.com/trevor050/honorlyai-resources).
+**[HonorlyAI](https://honorlyai.com).** A K-12 AI agent platform. I built the product as its only engineer, and now help lead the team that works on it. The governance and classroom-policy material we give away to schools lives in [honorlyai-resources](https://github.com/trevor050/honorlyai-resources).
 
-**[Aeneas Technologies](https://aeneastech.com).** A K-12 cybersecurity firm. I built the in-house software side: AenSignal, which does domain and exposure intelligence for school districts, and [ULMcode](https://github.com/trevor050/ulmcode), an agentic penetration-testing harness built on OpenCode.
+**[Aeneas Technologies](https://aeneastech.com).** A K-12 cybersecurity firm. I work on the AI and software side. [ULMcode](https://github.com/trevor050/ulmcode), my agentic penetration-testing harness built on OpenCode, is used there.
 
 **OpenAI Student Collective.** Campus Lead at Rutgers, inaugural class.
 
@@ -34,6 +34,9 @@ I publish through **[Honorly Research](https://research.honorlyai.com)**. Some o
 | [The model knows the checkmark is false](https://research.honorlyai.com/the-model-knows-the-checkmark-is-false) | Reading what a model is tracking while it writes something else |
 | [When the request looks like a test](https://research.honorlyai.com/when-the-request-looks-like-a-test) | Whether models behave differently when they think they're being graded. Code: [grader-mode](https://github.com/trevor050/grader-mode) |
 | [Running a 35B mixture-of-experts model at 111 tokens per second on a 12 GB card](https://research.honorlyai.com/running-a-35b-moe-on-12gb) | Code: [escha-rtx4070-lab](https://github.com/trevor050/escha-rtx4070-lab) |
+| [The picture that switches off the tutor](https://research.honorlyai.com/the-picture-that-switches-off-the-tutor) | One optimized image that makes a vision model drop its rules. Detector: [steerscan](https://github.com/trevor050/steerscan) (on PyPI) |
+| [Backdooring a model without touching its weights](https://research.honorlyai.com/backdooring-a-model-without-touching-its-weights) | A backdoor that lives in the serving code, and the activation log that finds it |
+| [Running a looped mixture-of-experts model at full quality on 12 GB](https://research.honorlyai.com/running-a-looped-moe-on-12gb) | Inkling 2 Mini at 54 tok/s on an RTX 4070. Code: [inkling-tps](https://github.com/trevor050/inkling-tps) |
 | [Fitting a 27B model, its drafter, and a conversation into 12 GB](https://research.honorlyai.com/fitting-a-27b-model-into-12gb) | Speculative decoding on a gaming card |
 
 The scratch work is public too. [ulm-ml](https://github.com/trevor050/ulm-ml) is one folder per experiment with a verdict on each, including the ones that didn't work. [evil-qwen](https://github.com/trevor050/evil-qwen) is a controlled replication of a two-neuron steering result that lyra found.
