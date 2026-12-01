@@ -12,25 +12,28 @@ def caustic_defs(pid, w, h, freq, seed, tint_stops, surface_h, floor_y):
       <stop offset="0.35" stop-color="#9fd8ff" stop-opacity="0.16"/>
       <stop offset="1" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="{pid}web" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <filter id="{pid}web" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="{freq[0]} {freq[1]}" numOctaves="3" seed="{seed}" result="n">
         <animate attributeName="baseFrequency" dur="16s" values="{freq[0]} {freq[1]};{freq[0]*1.1:.4f} {freq[1]*0.92:.4f};{freq[0]} {freq[1]}" repeatCount="indefinite"/>
       </feTurbulence>
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.33 0.33 0.33 0 0" result="g"/>
-      <feComponentTransfer in="g" result="lines"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0.14 0 0 0 0 0 0 0 0.8 0.28 0 0 0 0 0 1 0.35 0 0 0 0 0.85 0.3 0 0 0 0 0 0 0.5 0.17 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
+      <feComponentTransfer in="g" result="lines"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0.12 0 0 0 0 0.55 0.22 0 0 0 0 0 0.85 0.34 0 0 0 0 1 0.4 0 0 1 0.4 0 0 0 0.95 0.38 0 0 0 0 0.75 0.3 0 0 0 0 0 0.5 0.2 0 0 0 0 0.3 0.12 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
       <feGaussianBlur in="lines" stdDeviation="0.9" result="core"/>
       <feGaussianBlur in="lines" stdDeviation="5" result="bloom"/>
-      <feComposite in="core" in2="bloom" operator="arithmetic" k1="0" k2="1.8" k3="0.75" k4="0" result="cb"/>
+      <feComposite in="core" in2="bloom" operator="arithmetic" k1="0" k2="2.0" k3="0.45" k4="0" result="cb0"/>
+      <feComponentTransfer in="cb0" result="hot"><feFuncA type="table" tableValues="0 0 0 0 0 0.25 1"/></feComponentTransfer>
+      <feGaussianBlur in="hot" stdDeviation="11" result="hotglow"/>
+      <feComposite in="cb0" in2="hotglow" operator="arithmetic" k1="0" k2="1" k3="0.8" k4="0" result="cb"/>
       <feComponentTransfer in="cb" result="lit"><feFuncA type="linear" slope="1"/></feComponentTransfer>
       <feColorMatrix in="lit" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r0"/>
-      <feOffset in="r0" dx="-4" dy="-1.5" result="r"/>
+      <feOffset in="r0" dx="-6" dy="-2" result="r"/>
       <feColorMatrix in="lit" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g0"/>
-      <feOffset in="g0" dx="0.5" dy="1.5" result="gg"/>
+      <feOffset in="g0" dx="0.5" dy="2.5" result="gg"/>
       <feColorMatrix in="lit" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b0"/>
-      <feOffset in="b0" dx="4" dy="0.5" result="b"/>
+      <feOffset in="b0" dx="6" dy="1" result="b"/>
       <feBlend in="r" in2="gg" mode="screen" result="rg"/>
       <feBlend in="rg" in2="b" mode="screen" result="rgb"/>
-      <feComponentTransfer in="rgb"><feFuncA type="gamma" amplitude="1.6" exponent="0.8" offset="0"/></feComponentTransfer>
+      <feComponentTransfer in="rgb"><feFuncA type="gamma" amplitude="1.7" exponent="0.85" offset="0"/></feComponentTransfer>
     </filter>
     <filter id="{pid}grain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="{seed}" stitchTiles="stitch"/>
@@ -40,9 +43,9 @@ def caustic_defs(pid, w, h, freq, seed, tint_stops, surface_h, floor_y):
     <linearGradient id="{pid}surf" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fff" stop-opacity="1"/>
       <stop offset="{surface_h/h:.3f}" stop-color="#fff" stop-opacity="0.85"/>
-      <stop offset="{min(0.99,(surface_h*1.9)/h):.3f}" stop-color="#fff" stop-opacity="0.05"/>
-      <stop offset="{floor_y/h:.3f}" stop-color="#fff" stop-opacity="0.08"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0.7"/>
+      <stop offset="{min(0.99,(surface_h*2.4)/h):.3f}" stop-color="#fff" stop-opacity="0.1"/>
+      <stop offset="{floor_y/h:.3f}" stop-color="#fff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
     </linearGradient>
     <mask id="{pid}band"><rect width="{w}" height="{h}" fill="url(#{pid}surf)"/></mask>
     <filter id="{pid}blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="{max(6,w/90):.1f}"/></filter>
@@ -79,23 +82,41 @@ def sparkles(w, h, n, seed, region):
         out.append(f'<g class="tw" style="animation-duration:{d:.1f}s;animation-delay:-{b:.1f}s"><circle cx="{x:.1f}" cy="{y:.1f}" r="{r*2.6:.1f}" fill="{c}" opacity="0.35" filter="url(#SPK)"/><circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{c}"/>{star}</g>')
     return "".join(out)
 
+
+def bursts(pid, spots):
+    out=[]
+    for (x,y,r) in spots:
+        out.append(f'''<g class="fl"><circle cx="{x}" cy="{y}" r="{r*3.2:.0f}" fill="url(#{pid}halo)" opacity="0.55"/>
+      <circle cx="{x}" cy="{y}" r="{r*1.6:.0f}" fill="url(#{pid}ring)" opacity="0.9"/>
+      <circle cx="{x}" cy="{y}" r="{r*0.55:.1f}" fill="#fff" filter="url(#{pid}spark)"/><circle cx="{x}" cy="{y}" r="{r*0.28:.1f}" fill="#fff"/>
+      <path d="M{x-r*6:.0f} {y}H{x+r*6:.0f}M{x} {y-r*4:.0f}V{y+r*4:.0f}" stroke="#fff" stroke-width="{max(0.8,r*0.12):.1f}" stroke-opacity="0.8" filter="url(#{pid}spark)"/>
+      <path d="M{x-r*2.6:.0f} {y-r*2.6:.0f}L{x+r*2.6:.0f} {y+r*2.6:.0f}M{x-r*2.6:.0f} {y+r*2.6:.0f}L{x+r*2.6:.0f} {y-r*2.6:.0f}" stroke="#fff" stroke-width="0.6" stroke-opacity="0.45"/></g>''')
+    return "".join(out)
+
+def burst_defs(pid):
+    return f'''<radialGradient id="{pid}halo"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="0.25" stop-color="#fff6d8" stop-opacity="0.45"/><stop offset="0.55" stop-color="#9fe8ff" stop-opacity="0.12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="{pid}ring"><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#ff7ad9" stop-opacity="0.35"/><stop offset="0.74" stop-color="#ffe27a" stop-opacity="0.35"/><stop offset="0.82" stop-color="#7affd4" stop-opacity="0.35"/><stop offset="0.9" stop-color="#7ab8ff" stop-opacity="0.3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'''
+
 STYLE = '''<style>
   .ra { animation: sway 17s ease-in-out infinite alternate; }
   .rb { animation: sway 23s ease-in-out infinite alternate-reverse; }
   .tw { animation: tw 4s ease-in-out infinite; }
+  .fl { animation: fl 6s ease-in-out infinite; }
+  @keyframes fl { 0%,100% { opacity: 0.8; } 50% { opacity: 1; } }
   @keyframes sway { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
   @keyframes tw { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .ra, .rb, .tw { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .ra, .rb, .tw, .fl { animation: none; } }
   text { font-family: FONTX; }
 </style>'''.replace('FONTX', FONT)
 
-def scene(pid, w, h, rx, tint, seed, freq, surface_h, floor_y, ray_cx, nrays, spark_n, spark_region, text_fade):
+def scene(pid, w, h, rx, tint, seed, freq, surface_h, floor_y, ray_cx, nrays, spark_n, spark_region, text_fade, spots=()):
     d = caustic_defs(pid, w, h, freq, seed, tint, surface_h, floor_y).replace("SPK", pid+"spark")
     sp = sparkles(w, h, spark_n, seed+3, spark_region).replace("SPK", pid+"spark")
     fade = f'''<linearGradient id="{pid}fade" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#030408" stop-opacity="{text_fade[0]}"/>
       <stop offset="{text_fade[1]}" stop-color="#030408" stop-opacity="{text_fade[2]}"/>
       <stop offset="1" stop-color="#030408" stop-opacity="0"/></linearGradient>'''
+    d = d + burst_defs(pid)
     return d + fade, f'''
     <rect width="{w}" height="{h}" fill="#030408"/>
     <rect width="{w}" height="{h}" fill="url(#{pid}sun)"/>
@@ -103,6 +124,7 @@ def scene(pid, w, h, rx, tint, seed, freq, surface_h, floor_y, ray_cx, nrays, sp
     <g mask="url(#{pid}band)"><rect width="{w}" height="{h}" filter="url(#{pid}web)"/><rect width="{w}" height="{h}" fill="url(#{pid}iri)" mask="url(#{pid}m)" opacity="0.35" style="mix-blend-mode:screen"/></g>
     <rect width="{w}" height="{h}" filter="url(#{pid}grain)" opacity="0.22" mask="url(#{pid}band)" style="mix-blend-mode:screen"/>
     {sp}
+    {bursts(pid, spots)}
     <rect width="{w}" height="{h}" fill="url(#{pid}fade)"/>'''
 
 def svg(w, h, rx, title, desc, defs, body, texts, label=None):
@@ -122,7 +144,7 @@ def svg(w, h, rx, title, desc, defs, body, texts, label=None):
 
 IRI = [(0, "#7fe7ff"), (0.28, "#ffffff"), (0.5, "#c8a8ff"), (0.72, "#fff0c9"), (1, "#8ff5e8")]
 # Banner
-d, b = scene("bn", 1280, 360, 22, IRI, 11, (0.0042, 0.019), 70, 300, 820, 9, 70, (560, 40, 1260, 345), (1, 0.42, 0.88))
+d, b = scene("bn", 1280, 360, 22, IRI, 11, (0.0042, 0.019), 70, 300, 820, 9, 70, (560, 40, 1260, 345), (0.97, 0.4, 0.8), spots=((1185, 215, 20), (965, 30, 13), (1240, 60, 8), (880, 342, 8), (1010, 352, 6)))
 texts = f'''<text x="76" y="94" font-size="13" font-weight="500" letter-spacing="4.4" fill="#9aa3b1">ULM</text>
     <text x="72" y="214" font-size="68" font-weight="200" letter-spacing="-1.2" fill="#f5f7fa">Trevor Rosato</text>
     <text x="76" y="262" font-size="21" font-weight="300" fill="#b3bac6">Software cost is collapsing. Distribution and people who care are the hard part.</text>
@@ -135,7 +157,7 @@ cards = [
   ("card-openai.svg", "oa", "OpenAI Student Collective: Campus Lead. Rutgers, inaugural class", [(0, "#ffffff"), (0.35, "#d7ddff"), (0.65, "#ffffff"), (1, "#c9f1ff")], 47, "CAMPUS LEAD", "OpenAI Student Collective", 23, "Rutgers, inaugural class"),
 ]
 for fn, pid, label, tint, seed, kicker, name, nsize, sub in cards:
-    d, b = scene(pid, 420, 150, 16, tint, seed, (0.0085, 0.038), 26, 128, 300, 5, 14, (190, 10, 410, 140), (0.95, 0.5, 0.7))
+    d, b = scene(pid, 420, 150, 16, tint, seed, (0.0085, 0.038), 26, 128, 300, 5, 14, (190, 10, 410, 140), (0.95, 0.5, 0.7), spots=((370, 128, 10), (292, 14, 6)))
     texts = f'''<text x="26" y="48" font-size="10.5" font-weight="600" letter-spacing="2.6" fill="#9aa3b1">{kicker}</text>
     <text x="25" y="92" font-size="{nsize}" font-weight="300" letter-spacing="-0.3" fill="#f5f7fa">{name}</text>
     <text x="26" y="120" font-size="13.5" font-weight="400" fill="#a7aeba">{sub}</text>'''

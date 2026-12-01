@@ -8,25 +8,28 @@
       <stop offset="0.35" stop-color="#9fd8ff" stop-opacity="0.16"/>
       <stop offset="1" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="oaweb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <filter id="oaweb" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.0085 0.038" numOctaves="3" seed="47" result="n">
         <animate attributeName="baseFrequency" dur="16s" values="0.0085 0.038;0.0094 0.0350;0.0085 0.038" repeatCount="indefinite"/>
       </feTurbulence>
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.33 0.33 0.33 0 0" result="g"/>
-      <feComponentTransfer in="g" result="lines"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0.14 0 0 0 0 0 0 0 0.8 0.28 0 0 0 0 0 1 0.35 0 0 0 0 0.85 0.3 0 0 0 0 0 0 0.5 0.17 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
+      <feComponentTransfer in="g" result="lines"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0.12 0 0 0 0 0.55 0.22 0 0 0 0 0 0.85 0.34 0 0 0 0 1 0.4 0 0 1 0.4 0 0 0 0.95 0.38 0 0 0 0 0.75 0.3 0 0 0 0 0 0.5 0.2 0 0 0 0 0.3 0.12 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
       <feGaussianBlur in="lines" stdDeviation="0.9" result="core"/>
       <feGaussianBlur in="lines" stdDeviation="5" result="bloom"/>
-      <feComposite in="core" in2="bloom" operator="arithmetic" k1="0" k2="1.8" k3="0.75" k4="0" result="cb"/>
+      <feComposite in="core" in2="bloom" operator="arithmetic" k1="0" k2="2.0" k3="0.45" k4="0" result="cb0"/>
+      <feComponentTransfer in="cb0" result="hot"><feFuncA type="table" tableValues="0 0 0 0 0 0.25 1"/></feComponentTransfer>
+      <feGaussianBlur in="hot" stdDeviation="11" result="hotglow"/>
+      <feComposite in="cb0" in2="hotglow" operator="arithmetic" k1="0" k2="1" k3="0.8" k4="0" result="cb"/>
       <feComponentTransfer in="cb" result="lit"><feFuncA type="linear" slope="1"/></feComponentTransfer>
       <feColorMatrix in="lit" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r0"/>
-      <feOffset in="r0" dx="-4" dy="-1.5" result="r"/>
+      <feOffset in="r0" dx="-6" dy="-2" result="r"/>
       <feColorMatrix in="lit" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g0"/>
-      <feOffset in="g0" dx="0.5" dy="1.5" result="gg"/>
+      <feOffset in="g0" dx="0.5" dy="2.5" result="gg"/>
       <feColorMatrix in="lit" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b0"/>
-      <feOffset in="b0" dx="4" dy="0.5" result="b"/>
+      <feOffset in="b0" dx="6" dy="1" result="b"/>
       <feBlend in="r" in2="gg" mode="screen" result="rg"/>
       <feBlend in="rg" in2="b" mode="screen" result="rgb"/>
-      <feComponentTransfer in="rgb"><feFuncA type="gamma" amplitude="1.6" exponent="0.8" offset="0"/></feComponentTransfer>
+      <feComponentTransfer in="rgb"><feFuncA type="gamma" amplitude="1.7" exponent="0.85" offset="0"/></feComponentTransfer>
     </filter>
     <filter id="oagrain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="47" stitchTiles="stitch"/>
@@ -36,14 +39,15 @@
     <linearGradient id="oasurf" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fff" stop-opacity="1"/>
       <stop offset="0.173" stop-color="#fff" stop-opacity="0.85"/>
-      <stop offset="0.329" stop-color="#fff" stop-opacity="0.05"/>
-      <stop offset="0.853" stop-color="#fff" stop-opacity="0.08"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0.7"/>
+      <stop offset="0.416" stop-color="#fff" stop-opacity="0.1"/>
+      <stop offset="0.853" stop-color="#fff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
     </linearGradient>
     <mask id="oaband"><rect width="420" height="150" fill="url(#oasurf)"/></mask>
     <filter id="oablur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6.0"/></filter>
     <filter id="oaspark" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter>
-    <linearGradient id="oafade" x1="0" y1="0" x2="1" y2="0">
+    <radialGradient id="oahalo"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="0.25" stop-color="#fff6d8" stop-opacity="0.45"/><stop offset="0.55" stop-color="#9fe8ff" stop-opacity="0.12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="oaring"><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="0.66" stop-color="#ff7ad9" stop-opacity="0.35"/><stop offset="0.74" stop-color="#ffe27a" stop-opacity="0.35"/><stop offset="0.82" stop-color="#7affd4" stop-opacity="0.35"/><stop offset="0.9" stop-color="#7ab8ff" stop-opacity="0.3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="oafade" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#030408" stop-opacity="0.95"/>
       <stop offset="0.5" stop-color="#030408" stop-opacity="0.7"/>
       <stop offset="1" stop-color="#030408" stop-opacity="0"/></linearGradient>
@@ -51,9 +55,11 @@
   .ra { animation: sway 17s ease-in-out infinite alternate; }
   .rb { animation: sway 23s ease-in-out infinite alternate-reverse; }
   .tw { animation: tw 4s ease-in-out infinite; }
+  .fl { animation: fl 6s ease-in-out infinite; }
+  @keyframes fl { 0%,100% { opacity: 0.8; } 50% { opacity: 1; } }
   @keyframes sway { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
   @keyframes tw { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .ra, .rb, .tw { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .ra, .rb, .tw, .fl { animation: none; } }
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
 </style>
   </defs>
@@ -64,6 +70,15 @@
     <g mask="url(#oaband)"><rect width="420" height="150" filter="url(#oaweb)"/><rect width="420" height="150" fill="url(#oairi)" mask="url(#oam)" opacity="0.35" style="mix-blend-mode:screen"/></g>
     <rect width="420" height="150" filter="url(#oagrain)" opacity="0.22" mask="url(#oaband)" style="mix-blend-mode:screen"/>
     <g class="tw" style="animation-duration:5.2s;animation-delay:-1.7s"><circle cx="299.5" cy="44.6" r="2.3" fill="#fff1c4" opacity="0.35" filter="url(#oaspark)"/><circle cx="299.5" cy="44.6" r="0.9" fill="#fff1c4"/></g><g class="tw" style="animation-duration:5.7s;animation-delay:-1.7s"><circle cx="308.5" cy="39.2" r="4.9" fill="#ffffff" opacity="0.35" filter="url(#oaspark)"/><circle cx="308.5" cy="39.2" r="1.9" fill="#ffffff"/><path d="M298.0 39.2H318.9M308.5 28.7V49.6" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:2.6s;animation-delay:-4.3s"><circle cx="211.7" cy="55.2" r="2.3" fill="#bff4ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="211.7" cy="55.2" r="0.9" fill="#bff4ff"/></g><g class="tw" style="animation-duration:5.7s;animation-delay:-4.8s"><circle cx="407.4" cy="126.1" r="3.6" fill="#ffffff" opacity="0.35" filter="url(#oaspark)"/><circle cx="407.4" cy="126.1" r="1.4" fill="#ffffff"/><path d="M399.7 126.1H415.1M407.4 118.4V133.8" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:3.2s;animation-delay:-1.3s"><circle cx="342.5" cy="117.2" r="3.6" fill="#ffffff" opacity="0.35" filter="url(#oaspark)"/><circle cx="342.5" cy="117.2" r="1.4" fill="#ffffff"/><path d="M334.8 117.2H350.2M342.5 109.5V124.9" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:5.7s;animation-delay:-1.4s"><circle cx="394.6" cy="101.0" r="1.8" fill="#bff4ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="394.6" cy="101.0" r="0.7" fill="#bff4ff"/></g><g class="tw" style="animation-duration:3.2s;animation-delay:-2.9s"><circle cx="342.3" cy="69.8" r="2.9" fill="#d7d1ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="342.3" cy="69.8" r="1.1" fill="#d7d1ff"/></g><g class="tw" style="animation-duration:4.2s;animation-delay:-4.4s"><circle cx="280.6" cy="91.2" r="1.8" fill="#d7d1ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="280.6" cy="91.2" r="0.7" fill="#d7d1ff"/></g><g class="tw" style="animation-duration:4.5s;animation-delay:-2.6s"><circle cx="369.3" cy="116.3" r="2.3" fill="#fff1c4" opacity="0.35" filter="url(#oaspark)"/><circle cx="369.3" cy="116.3" r="0.9" fill="#fff1c4"/></g><g class="tw" style="animation-duration:2.4s;animation-delay:-0.0s"><circle cx="210.5" cy="57.8" r="4.9" fill="#bff4ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="210.5" cy="57.8" r="1.9" fill="#bff4ff"/><path d="M200.0 57.8H220.9M210.5 47.4V68.3" stroke="#bff4ff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:3.0s;animation-delay:-2.9s"><circle cx="319.1" cy="63.4" r="4.9" fill="#bff4ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="319.1" cy="63.4" r="1.9" fill="#bff4ff"/><path d="M308.7 63.4H329.6M319.1 53.0V73.9" stroke="#bff4ff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:2.5s;animation-delay:-2.6s"><circle cx="374.4" cy="43.3" r="2.3" fill="#ffd8f6" opacity="0.35" filter="url(#oaspark)"/><circle cx="374.4" cy="43.3" r="0.9" fill="#ffd8f6"/></g><g class="tw" style="animation-duration:4.3s;animation-delay:-2.3s"><circle cx="402.5" cy="20.2" r="2.3" fill="#ffd8f6" opacity="0.35" filter="url(#oaspark)"/><circle cx="402.5" cy="20.2" r="0.9" fill="#ffd8f6"/></g><g class="tw" style="animation-duration:3.9s;animation-delay:-1.8s"><circle cx="282.0" cy="116.7" r="3.6" fill="#ffffff" opacity="0.35" filter="url(#oaspark)"/><circle cx="282.0" cy="116.7" r="1.4" fill="#ffffff"/><path d="M274.3 116.7H289.7M282.0 109.0V124.4" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.75"/></g>
+    <g class="fl"><circle cx="370" cy="128" r="32" fill="url(#oahalo)" opacity="0.55"/>
+      <circle cx="370" cy="128" r="16" fill="url(#oaring)" opacity="0.9"/>
+      <circle cx="370" cy="128" r="5.5" fill="#fff" filter="url(#oaspark)"/><circle cx="370" cy="128" r="2.8" fill="#fff"/>
+      <path d="M310 128H430M370 88V168" stroke="#fff" stroke-width="1.2" stroke-opacity="0.8" filter="url(#oaspark)"/>
+      <path d="M344 102L396 154M344 154L396 102" stroke="#fff" stroke-width="0.6" stroke-opacity="0.45"/></g><g class="fl"><circle cx="292" cy="14" r="19" fill="url(#oahalo)" opacity="0.55"/>
+      <circle cx="292" cy="14" r="10" fill="url(#oaring)" opacity="0.9"/>
+      <circle cx="292" cy="14" r="3.3" fill="#fff" filter="url(#oaspark)"/><circle cx="292" cy="14" r="1.7" fill="#fff"/>
+      <path d="M256 14H328M292 -10V38" stroke="#fff" stroke-width="0.8" stroke-opacity="0.8" filter="url(#oaspark)"/>
+      <path d="M276 -2L308 30M276 30L308 -2" stroke="#fff" stroke-width="0.6" stroke-opacity="0.45"/></g>
     <rect width="420" height="150" fill="url(#oafade)"/>
     <text x="26" y="48" font-size="10.5" font-weight="600" letter-spacing="2.6" fill="#9aa3b1">CAMPUS LEAD</text>
     <text x="25" y="92" font-size="23" font-weight="300" letter-spacing="-0.3" fill="#f5f7fa">OpenAI Student Collective</text>

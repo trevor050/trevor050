@@ -1,5 +1,5 @@
 <a href="https://trevorrosato.com">
-  <img src="assets/banner.svg?v=3" alt="Trevor Rosato. Software cost is collapsing. Distribution and people who care are the hard part." width="100%">
+  <img src="assets/banner.svg?v=4" alt="Trevor Rosato. Software cost is collapsing. Distribution and people who care are the hard part." width="100%">
 </a>
 
 <br>
@@ -11,9 +11,9 @@ I'm Trevor. I've been writing software since before high school. These days I si
 <br>
 
 <p align="center">
-  <a href="https://honorlyai.com"><img src="assets/card-honorly.svg?v=3" alt="HonorlyAI: Co-Founder and CTO. A K-12 AI agent platform." width="32%"></a>
-  <a href="https://aeneastech.com"><img src="assets/card-aeneas.svg?v=3" alt="Aeneas Technologies: AI Solutions Architect. K-12 cybersecurity." width="32%"></a>
-  <img src="assets/card-openai.svg?v=3" alt="OpenAI Student Collective: Campus Lead. Rutgers, inaugural class." width="32%">
+  <a href="https://honorlyai.com"><img src="assets/card-honorly.svg?v=4" alt="HonorlyAI: Co-Founder and CTO. A K-12 AI agent platform." width="32%"></a>
+  <a href="https://aeneastech.com"><img src="assets/card-aeneas.svg?v=4" alt="Aeneas Technologies: AI Solutions Architect. K-12 cybersecurity." width="32%"></a>
+  <img src="assets/card-openai.svg?v=4" alt="OpenAI Student Collective: Campus Lead. Rutgers, inaugural class." width="32%">
 </p>
 
 ## Now
