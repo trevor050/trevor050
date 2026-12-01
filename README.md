@@ -26,7 +26,7 @@ I'm Trevor. I've been writing software since before high school. These days I si
 
 ## Research
 
-I publish through **[Honorly Research](https://research.honorlyai.com)**. Some of it is about tutoring models and some of it is just me being curious on a 12 GB graphics card.
+I publish through **[Honorly Research](https://research.honorlyai.com)**. Some of it is about tutoring models and some of it is just me being curious on a 12 GB graphics card. The full text of every paper is mirrored in **[trevor050/research](https://github.com/trevor050/research)**.
 
 | | |
 |:--|:--|
