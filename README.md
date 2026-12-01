@@ -41,7 +41,7 @@ I publish through **[Honorly Research](https://research.honorlyai.com)**. Some o
 
 The scratch work is public too. [ulm-ml](https://github.com/trevor050/ulm-ml) is one folder per experiment with a verdict on each, including the ones that didn't work. [evil-qwen](https://github.com/trevor050/evil-qwen) is a controlled replication of a two-neuron steering result that lyra found.
 
-**ULMResearch** is my harness for AI-assisted math exploration. One result from it is archived on Zenodo: [*Fixed-Degree Moduli of Surjective Keller Maps*](https://doi.org/10.5281/zenodo.21463528).
+**ULMResearch** is my harness for AI-assisted math exploration. One result from it is archived on Zenodo: [*Fixed-Degree Moduli of Surjective Keller Maps*](https://doi.org/10.5281/zenodo.21463528) (full text and verifiers: [fixed-degree-keller-moduli](https://github.com/trevor050/fixed-degree-keller-moduli)).
 
 ## Shipped
 
