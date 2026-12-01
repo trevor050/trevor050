@@ -9,14 +9,28 @@
       <stop offset="1" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
     <filter id="howeb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.0085 0.038" numOctaves="2" seed="21" result="n">
-        <animate attributeName="baseFrequency" dur="14s" values="0.0085 0.038;0.0095 0.0342;0.0085 0.038" repeatCount="indefinite"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.0085 0.038" numOctaves="3" seed="21" result="n">
+        <animate attributeName="baseFrequency" dur="16s" values="0.0085 0.038;0.0094 0.0350;0.0085 0.038" repeatCount="indefinite"/>
       </feTurbulence>
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.33 0.33 0.33 0 0" result="g"/>
-      <feComponentTransfer in="g" result="lines"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0 0 0 0 0 0 0 0 0 0 0 0.9 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0.9 0 0 0 0 0 0 0 0 0 0 0 0.45 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
-      <feGaussianBlur in="lines" stdDeviation="0.7" result="soft"/>
-      <feGaussianBlur in="lines" stdDeviation="3.4" result="glow"/>
-      <feMerge><feMergeNode in="glow"/><feMergeNode in="soft"/><feMergeNode in="soft"/><feMergeNode in="soft"/></feMerge>
+      <feComponentTransfer in="g" result="lines"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0.14 0 0 0 0 0 0 0 0.8 0.28 0 0 0 0 0 1 0.35 0 0 0 0 0.85 0.3 0 0 0 0 0 0 0.5 0.17 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
+      <feGaussianBlur in="lines" stdDeviation="0.9" result="core"/>
+      <feGaussianBlur in="lines" stdDeviation="5" result="bloom"/>
+      <feComposite in="core" in2="bloom" operator="arithmetic" k1="0" k2="1.8" k3="0.75" k4="0" result="cb"/>
+      <feComponentTransfer in="cb" result="lit"><feFuncA type="linear" slope="1"/></feComponentTransfer>
+      <feColorMatrix in="lit" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r0"/>
+      <feOffset in="r0" dx="-4" dy="-1.5" result="r"/>
+      <feColorMatrix in="lit" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g0"/>
+      <feOffset in="g0" dx="0.5" dy="1.5" result="gg"/>
+      <feColorMatrix in="lit" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b0"/>
+      <feOffset in="b0" dx="4" dy="0.5" result="b"/>
+      <feBlend in="r" in2="gg" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b" mode="screen" result="rgb"/>
+      <feComponentTransfer in="rgb"><feFuncA type="gamma" amplitude="1.6" exponent="0.8" offset="0"/></feComponentTransfer>
+    </filter>
+    <filter id="hograin" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="21" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.6 0.6 0.6 0 -0.75"/>
     </filter>
     <mask id="hom"><rect width="420" height="150" fill="#fff" filter="url(#howeb)"/></mask>
     <linearGradient id="hosurf" x1="0" y1="0" x2="0" y2="1">
@@ -47,7 +61,8 @@
     <rect width="420" height="150" fill="#030408"/>
     <rect width="420" height="150" fill="url(#hosun)"/>
     <g filter="url(#hoblur)"><polygon class="rb" points="242.9,0 251.4,0 283.8,150 207.0,150" fill="#dff3ff" opacity="0.092"/><polygon class="ra" points="271.2,0 280.5,0 311.1,150 241.4,150" fill="#dff3ff" opacity="0.094"/><polygon class="rb" points="279.7,0 286.1,0 283.7,150 209.7,150" fill="#dff3ff" opacity="0.149"/><polygon class="ra" points="302.7,0 308.2,0 368.2,150 326.3,150" fill="#dff3ff" opacity="0.144"/><polygon class="rb" points="330.4,0 338.4,0 340.7,150 299.3,150" fill="#dff3ff" opacity="0.120"/></g>
-    <g mask="url(#hoband)"><rect width="420" height="150" fill="url(#hoiri)" mask="url(#hom)"/><rect width="420" height="150" fill="url(#hoiri)" mask="url(#hom)" opacity="0.8"/></g>
+    <g mask="url(#hoband)"><rect width="420" height="150" filter="url(#howeb)"/><rect width="420" height="150" fill="url(#hoiri)" mask="url(#hom)" opacity="0.35" style="mix-blend-mode:screen"/></g>
+    <rect width="420" height="150" filter="url(#hograin)" opacity="0.22" mask="url(#hoband)" style="mix-blend-mode:screen"/>
     <g class="tw" style="animation-duration:6.0s;animation-delay:-1.0s"><circle cx="346.7" cy="119.2" r="2.3" fill="#bff4ff" opacity="0.35" filter="url(#hospark)"/><circle cx="346.7" cy="119.2" r="0.9" fill="#bff4ff"/></g><g class="tw" style="animation-duration:5.0s;animation-delay:-3.8s"><circle cx="337.6" cy="21.9" r="2.3" fill="#ffd8f6" opacity="0.35" filter="url(#hospark)"/><circle cx="337.6" cy="21.9" r="0.9" fill="#ffd8f6"/></g><g class="tw" style="animation-duration:4.3s;animation-delay:-4.8s"><circle cx="287.1" cy="122.6" r="1.8" fill="#ffffff" opacity="0.35" filter="url(#hospark)"/><circle cx="287.1" cy="122.6" r="0.7" fill="#ffffff"/></g><g class="tw" style="animation-duration:5.8s;animation-delay:-0.4s"><circle cx="352.6" cy="67.7" r="2.9" fill="#fff1c4" opacity="0.35" filter="url(#hospark)"/><circle cx="352.6" cy="67.7" r="1.1" fill="#fff1c4"/></g><g class="tw" style="animation-duration:5.9s;animation-delay:-0.4s"><circle cx="357.3" cy="119.6" r="2.3" fill="#ffd8f6" opacity="0.35" filter="url(#hospark)"/><circle cx="357.3" cy="119.6" r="0.9" fill="#ffd8f6"/></g><g class="tw" style="animation-duration:3.5s;animation-delay:-4.5s"><circle cx="332.8" cy="95.9" r="1.8" fill="#bff4ff" opacity="0.35" filter="url(#hospark)"/><circle cx="332.8" cy="95.9" r="0.7" fill="#bff4ff"/></g><g class="tw" style="animation-duration:5.3s;animation-delay:-5.0s"><circle cx="205.3" cy="22.6" r="4.9" fill="#bff4ff" opacity="0.35" filter="url(#hospark)"/><circle cx="205.3" cy="22.6" r="1.9" fill="#bff4ff"/><path d="M194.9 22.6H215.8M205.3 12.1V33.0" stroke="#bff4ff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:2.7s;animation-delay:-2.5s"><circle cx="379.1" cy="44.6" r="2.9" fill="#bff4ff" opacity="0.35" filter="url(#hospark)"/><circle cx="379.1" cy="44.6" r="1.1" fill="#bff4ff"/></g><g class="tw" style="animation-duration:4.8s;animation-delay:-4.9s"><circle cx="223.9" cy="28.6" r="3.6" fill="#bff4ff" opacity="0.35" filter="url(#hospark)"/><circle cx="223.9" cy="28.6" r="1.4" fill="#bff4ff"/><path d="M216.2 28.6H231.6M223.9 20.9V36.3" stroke="#bff4ff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:4.3s;animation-delay:-1.2s"><circle cx="218.9" cy="75.7" r="4.9" fill="#bff4ff" opacity="0.35" filter="url(#hospark)"/><circle cx="218.9" cy="75.7" r="1.9" fill="#bff4ff"/><path d="M208.4 75.7H229.3M218.9 65.3V86.2" stroke="#bff4ff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:3.8s;animation-delay:-4.0s"><circle cx="328.8" cy="43.9" r="4.9" fill="#bff4ff" opacity="0.35" filter="url(#hospark)"/><circle cx="328.8" cy="43.9" r="1.9" fill="#bff4ff"/><path d="M318.4 43.9H339.3M328.8 33.5V54.4" stroke="#bff4ff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:5.2s;animation-delay:-3.7s"><circle cx="278.8" cy="71.0" r="2.9" fill="#ffd8f6" opacity="0.35" filter="url(#hospark)"/><circle cx="278.8" cy="71.0" r="1.1" fill="#ffd8f6"/></g><g class="tw" style="animation-duration:2.5s;animation-delay:-4.4s"><circle cx="371.7" cy="54.4" r="2.3" fill="#ffd8f6" opacity="0.35" filter="url(#hospark)"/><circle cx="371.7" cy="54.4" r="0.9" fill="#ffd8f6"/></g><g class="tw" style="animation-duration:2.7s;animation-delay:-1.6s"><circle cx="344.7" cy="67.0" r="1.8" fill="#ffffff" opacity="0.35" filter="url(#hospark)"/><circle cx="344.7" cy="67.0" r="0.7" fill="#ffffff"/></g>
     <rect width="420" height="150" fill="url(#hofade)"/>
     <text x="26" y="48" font-size="10.5" font-weight="600" letter-spacing="2.6" fill="#9aa3b1">CO-FOUNDER &amp; CTO</text>

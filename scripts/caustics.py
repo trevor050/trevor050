@@ -13,14 +13,28 @@ def caustic_defs(pid, w, h, freq, seed, tint_stops, surface_h, floor_y):
       <stop offset="1" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
     <filter id="{pid}web" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="{freq[0]} {freq[1]}" numOctaves="2" seed="{seed}" result="n">
-        <animate attributeName="baseFrequency" dur="14s" values="{freq[0]} {freq[1]};{freq[0]*1.12:.4f} {freq[1]*0.9:.4f};{freq[0]} {freq[1]}" repeatCount="indefinite"/>
+      <feTurbulence type="fractalNoise" baseFrequency="{freq[0]} {freq[1]}" numOctaves="3" seed="{seed}" result="n">
+        <animate attributeName="baseFrequency" dur="16s" values="{freq[0]} {freq[1]};{freq[0]*1.1:.4f} {freq[1]*0.92:.4f};{freq[0]} {freq[1]}" repeatCount="indefinite"/>
       </feTurbulence>
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.33 0.33 0.33 0 0" result="g"/>
-      <feComponentTransfer in="g" result="lines"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0 0 0 0 0 0 0 0 0 0 0 0.9 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0.9 0 0 0 0 0 0 0 0 0 0 0 0.45 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
-      <feGaussianBlur in="lines" stdDeviation="0.7" result="soft"/>
-      <feGaussianBlur in="lines" stdDeviation="3.4" result="glow"/>
-      <feMerge><feMergeNode in="glow"/><feMergeNode in="soft"/><feMergeNode in="soft"/><feMergeNode in="soft"/></feMerge>
+      <feComponentTransfer in="g" result="lines"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0.14 0 0 0 0 0 0 0 0.8 0.28 0 0 0 0 0 1 0.35 0 0 0 0 0.85 0.3 0 0 0 0 0 0 0.5 0.17 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
+      <feGaussianBlur in="lines" stdDeviation="0.9" result="core"/>
+      <feGaussianBlur in="lines" stdDeviation="5" result="bloom"/>
+      <feComposite in="core" in2="bloom" operator="arithmetic" k1="0" k2="1.8" k3="0.75" k4="0" result="cb"/>
+      <feComponentTransfer in="cb" result="lit"><feFuncA type="linear" slope="1"/></feComponentTransfer>
+      <feColorMatrix in="lit" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r0"/>
+      <feOffset in="r0" dx="-4" dy="-1.5" result="r"/>
+      <feColorMatrix in="lit" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g0"/>
+      <feOffset in="g0" dx="0.5" dy="1.5" result="gg"/>
+      <feColorMatrix in="lit" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b0"/>
+      <feOffset in="b0" dx="4" dy="0.5" result="b"/>
+      <feBlend in="r" in2="gg" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b" mode="screen" result="rgb"/>
+      <feComponentTransfer in="rgb"><feFuncA type="gamma" amplitude="1.6" exponent="0.8" offset="0"/></feComponentTransfer>
+    </filter>
+    <filter id="{pid}grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="{seed}" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.6 0.6 0.6 0 -0.75"/>
     </filter>
     <mask id="{pid}m"><rect width="{w}" height="{h}" fill="#fff" filter="url(#{pid}web)"/></mask>
     <linearGradient id="{pid}surf" x1="0" y1="0" x2="0" y2="1">
@@ -86,7 +100,8 @@ def scene(pid, w, h, rx, tint, seed, freq, surface_h, floor_y, ray_cx, nrays, sp
     <rect width="{w}" height="{h}" fill="#030408"/>
     <rect width="{w}" height="{h}" fill="url(#{pid}sun)"/>
     {rays(pid, w, h, ray_cx, nrays, seed, w/22)}
-    <g mask="url(#{pid}band)"><rect width="{w}" height="{h}" fill="url(#{pid}iri)" mask="url(#{pid}m)"/><rect width="{w}" height="{h}" fill="url(#{pid}iri)" mask="url(#{pid}m)" opacity="0.8"/></g>
+    <g mask="url(#{pid}band)"><rect width="{w}" height="{h}" filter="url(#{pid}web)"/><rect width="{w}" height="{h}" fill="url(#{pid}iri)" mask="url(#{pid}m)" opacity="0.35" style="mix-blend-mode:screen"/></g>
+    <rect width="{w}" height="{h}" filter="url(#{pid}grain)" opacity="0.22" mask="url(#{pid}band)" style="mix-blend-mode:screen"/>
     {sp}
     <rect width="{w}" height="{h}" fill="url(#{pid}fade)"/>'''
 
