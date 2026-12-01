@@ -1,17 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" width="420" height="150" role="img" aria-label="OpenAI Student Collective: Campus Lead. Rutgers, inaugural class">
   <defs>
-    <clipPath id="c"><rect width="420" height="150" rx="16"/></clipPath>
-    <filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
-    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0e12" stop-opacity="0"/><stop offset="0.75" stop-color="#0d0e12" stop-opacity="0.92"/></linearGradient>
-    <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif}</style>
+    <clipPath id="clip"><rect width="420" height="150" rx="16"/></clipPath>
+    
+    <linearGradient id="oairi" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#d7ddff"/><stop offset="0.65" stop-color="#ffffff"/><stop offset="1" stop-color="#c9f1ff"/></linearGradient>
+    <radialGradient id="oasun" cx="0.62" cy="-0.05" r="0.75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="0.35" stop-color="#9fd8ff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="oaweb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0085 0.038" numOctaves="2" seed="47" result="n">
+        <animate attributeName="baseFrequency" dur="14s" values="0.0085 0.038;0.0095 0.0342;0.0085 0.038" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.33 0.33 0.33 0 0" result="g"/>
+      <feComponentTransfer in="g" result="lines"><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0 0 0 0 0 0 0 0 0 0 0 0.9 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0.9 0 0 0 0 0 0 0 0 0 0 0 0.45 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
+      <feGaussianBlur in="lines" stdDeviation="0.7" result="soft"/>
+      <feGaussianBlur in="lines" stdDeviation="3.4" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="soft"/><feMergeNode in="soft"/><feMergeNode in="soft"/></feMerge>
+    </filter>
+    <mask id="oam"><rect width="420" height="150" fill="#fff" filter="url(#oaweb)"/></mask>
+    <linearGradient id="oasurf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.173" stop-color="#fff" stop-opacity="0.85"/>
+      <stop offset="0.329" stop-color="#fff" stop-opacity="0.05"/>
+      <stop offset="0.853" stop-color="#fff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.7"/>
+    </linearGradient>
+    <mask id="oaband"><rect width="420" height="150" fill="url(#oasurf)"/></mask>
+    <filter id="oablur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6.0"/></filter>
+    <filter id="oaspark" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <linearGradient id="oafade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#030408" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#030408" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#030408" stop-opacity="0"/></linearGradient>
+    <style>
+  .ra { animation: sway 17s ease-in-out infinite alternate; }
+  .rb { animation: sway 23s ease-in-out infinite alternate-reverse; }
+  .tw { animation: tw 4s ease-in-out infinite; }
+  @keyframes sway { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+  @keyframes tw { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .ra, .rb, .tw { animation: none; } }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+</style>
   </defs>
-  <g clip-path="url(#c)">
-    <rect width="420" height="150" fill="#0d0e12"/>
-    <g filter="url(#b)" opacity="0.55"><ellipse cx="330" cy="-10" rx="170" ry="70" fill="#6a5acd"/><ellipse cx="90" cy="-30" rx="150" ry="60" fill="#4a4a9a"/></g>
-    <rect width="420" height="150" fill="url(#f)"/>
-    <text x="26" y="48" font-size="10.5" font-weight="600" letter-spacing="2.6" fill="#8e94a0">CAMPUS LEAD</text>
-    <text x="25" y="92" font-size="23" font-weight="300" letter-spacing="-0.3" fill="#f3f4f6">OpenAI Student Collective</text>
-    <text x="26" y="120" font-size="13.5" font-weight="400" fill="#9aa0ab">Rutgers, inaugural class</text>
+  <g clip-path="url(#clip)">
+    <rect width="420" height="150" fill="#030408"/>
+    <rect width="420" height="150" fill="url(#oasun)"/>
+    <g filter="url(#oablur)"><polygon class="rb" points="246.6,0 253.4,0 269.9,150 203.8,150" fill="#dff3ff" opacity="0.121"/><polygon class="ra" points="267.6,0 271.8,0 261.8,150 197.7,150" fill="#dff3ff" opacity="0.080"/><polygon class="rb" points="281.7,0 292.0,0 324.7,150 256.9,150" fill="#dff3ff" opacity="0.162"/><polygon class="ra" points="311.8,0 319.5,0 344.1,150 291.1,150" fill="#dff3ff" opacity="0.106"/><polygon class="rb" points="333.5,0 337.7,0 382.1,150 320.6,150" fill="#dff3ff" opacity="0.130"/></g>
+    <g mask="url(#oaband)"><rect width="420" height="150" fill="url(#oairi)" mask="url(#oam)"/><rect width="420" height="150" fill="url(#oairi)" mask="url(#oam)" opacity="0.8"/></g>
+    <g class="tw" style="animation-duration:5.2s;animation-delay:-1.7s"><circle cx="299.5" cy="44.6" r="2.3" fill="#fff1c4" opacity="0.35" filter="url(#oaspark)"/><circle cx="299.5" cy="44.6" r="0.9" fill="#fff1c4"/></g><g class="tw" style="animation-duration:5.7s;animation-delay:-1.7s"><circle cx="308.5" cy="39.2" r="4.9" fill="#ffffff" opacity="0.35" filter="url(#oaspark)"/><circle cx="308.5" cy="39.2" r="1.9" fill="#ffffff"/><path d="M298.0 39.2H318.9M308.5 28.7V49.6" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:2.6s;animation-delay:-4.3s"><circle cx="211.7" cy="55.2" r="2.3" fill="#bff4ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="211.7" cy="55.2" r="0.9" fill="#bff4ff"/></g><g class="tw" style="animation-duration:5.7s;animation-delay:-4.8s"><circle cx="407.4" cy="126.1" r="3.6" fill="#ffffff" opacity="0.35" filter="url(#oaspark)"/><circle cx="407.4" cy="126.1" r="1.4" fill="#ffffff"/><path d="M399.7 126.1H415.1M407.4 118.4V133.8" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:3.2s;animation-delay:-1.3s"><circle cx="342.5" cy="117.2" r="3.6" fill="#ffffff" opacity="0.35" filter="url(#oaspark)"/><circle cx="342.5" cy="117.2" r="1.4" fill="#ffffff"/><path d="M334.8 117.2H350.2M342.5 109.5V124.9" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:5.7s;animation-delay:-1.4s"><circle cx="394.6" cy="101.0" r="1.8" fill="#bff4ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="394.6" cy="101.0" r="0.7" fill="#bff4ff"/></g><g class="tw" style="animation-duration:3.2s;animation-delay:-2.9s"><circle cx="342.3" cy="69.8" r="2.9" fill="#d7d1ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="342.3" cy="69.8" r="1.1" fill="#d7d1ff"/></g><g class="tw" style="animation-duration:4.2s;animation-delay:-4.4s"><circle cx="280.6" cy="91.2" r="1.8" fill="#d7d1ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="280.6" cy="91.2" r="0.7" fill="#d7d1ff"/></g><g class="tw" style="animation-duration:4.5s;animation-delay:-2.6s"><circle cx="369.3" cy="116.3" r="2.3" fill="#fff1c4" opacity="0.35" filter="url(#oaspark)"/><circle cx="369.3" cy="116.3" r="0.9" fill="#fff1c4"/></g><g class="tw" style="animation-duration:2.4s;animation-delay:-0.0s"><circle cx="210.5" cy="57.8" r="4.9" fill="#bff4ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="210.5" cy="57.8" r="1.9" fill="#bff4ff"/><path d="M200.0 57.8H220.9M210.5 47.4V68.3" stroke="#bff4ff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:3.0s;animation-delay:-2.9s"><circle cx="319.1" cy="63.4" r="4.9" fill="#bff4ff" opacity="0.35" filter="url(#oaspark)"/><circle cx="319.1" cy="63.4" r="1.9" fill="#bff4ff"/><path d="M308.7 63.4H329.6M319.1 53.0V73.9" stroke="#bff4ff" stroke-width="0.6" stroke-opacity="0.75"/></g><g class="tw" style="animation-duration:2.5s;animation-delay:-2.6s"><circle cx="374.4" cy="43.3" r="2.3" fill="#ffd8f6" opacity="0.35" filter="url(#oaspark)"/><circle cx="374.4" cy="43.3" r="0.9" fill="#ffd8f6"/></g><g class="tw" style="animation-duration:4.3s;animation-delay:-2.3s"><circle cx="402.5" cy="20.2" r="2.3" fill="#ffd8f6" opacity="0.35" filter="url(#oaspark)"/><circle cx="402.5" cy="20.2" r="0.9" fill="#ffd8f6"/></g><g class="tw" style="animation-duration:3.9s;animation-delay:-1.8s"><circle cx="282.0" cy="116.7" r="3.6" fill="#ffffff" opacity="0.35" filter="url(#oaspark)"/><circle cx="282.0" cy="116.7" r="1.4" fill="#ffffff"/><path d="M274.3 116.7H289.7M282.0 109.0V124.4" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.75"/></g>
+    <rect width="420" height="150" fill="url(#oafade)"/>
+    <text x="26" y="48" font-size="10.5" font-weight="600" letter-spacing="2.6" fill="#9aa3b1">CAMPUS LEAD</text>
+    <text x="25" y="92" font-size="23" font-weight="300" letter-spacing="-0.3" fill="#f5f7fa">OpenAI Student Collective</text>
+    <text x="26" y="120" font-size="13.5" font-weight="400" fill="#a7aeba">Rutgers, inaugural class</text>
   </g>
-  <rect x="0.5" y="0.5" width="419" height="149" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity="0.09"/>
+  <rect x="0.5" y="0.5" width="419" height="149" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
 </svg>
